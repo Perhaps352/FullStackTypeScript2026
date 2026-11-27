@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { authApi, usersApi } from '../../api/endpoints';
 import { setAccessToken } from '../../api/token';
+import { attemptTokenRefresh } from '../../api/refresh';
 import type { User } from '../../types';
 
 interface AuthState {
@@ -62,8 +63,14 @@ export const initializeAuth = createAsyncThunk(
     'auth/initialize',
     async (_, { rejectWithValue }) => {
     try {
-    const { accessToken } = await authApi.refresh();
-    setAccessToken(accessToken);
+    // attemptTokenRefresh jakaa saman refresh-pyynnön samanaikaisten kutsujien
+    // kesken. Ilman tätä StrictMode (joka ajaa efektit kehitystilassa kahdesti)
+    // lähettää kaksi refresh-pyyntöä samalla tokenilla: backend kierrättää
+    // tokenin, joten toinen saa 401:n ja käyttäjä ohjataan /login-sivulle.
+    const refreshed = await attemptTokenRefresh();
+    if (!refreshed) {
+      throw new Error('Refresh failed');
+    }
     const user = await usersApi.getProfile();
     return user;
     } catch {

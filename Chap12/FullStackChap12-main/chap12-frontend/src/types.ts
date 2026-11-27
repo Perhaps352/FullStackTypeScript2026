@@ -5,6 +5,12 @@ export interface User {
   role: 'ADMIN' | 'USER' | string;
 }
 
+export interface Author {
+  id: number;
+  username: string;
+  email?: string;
+}
+
 export interface Post {
   id: number;
   title: string;
@@ -13,6 +19,7 @@ export interface Post {
   published?: boolean;
   views?: number;
   authorId?: number;
+  author?: Author;
   createdAt?: string;
   updatedAt?: string;
 }

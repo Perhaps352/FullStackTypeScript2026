@@ -48,7 +48,12 @@ export async function apiClient<T>(
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new ApiError(response.status, error.message ?? 'Request failed');
+    // Backend palauttaa virheet muodossa { error: "..." } (esim. 404 "Post not found"),
+    // joten luetaan myös error-kenttä eikä pelkkää message-kenttää.
+    throw new ApiError(
+      response.status,
+      error.message ?? error.error ?? 'Request failed'
+    );
   }
 
   if (response.status === 204) {
