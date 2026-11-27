@@ -1,0 +1,101 @@
+/* Yksittäisen postauksen näkymä. Käyttää index.css:n CSS-muuttujia,
+   joten vaalea ja tumma teema toimivat automaattisesti. */
+
+.post-detail-page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.post-detail__back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.post-detail__back:hover {
+  text-decoration: underline;
+}
+
+.post-detail {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.post-detail__header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.post-detail__title {
+  font-size: 40px;
+  line-height: 115%;
+  letter-spacing: -1px;
+  margin: 8px 0 12px;
+}
+
+.post-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 15px;
+}
+
+.post-detail__badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.post-detail__summary {
+  font-size: 19px;
+  color: var(--text-h);
+  margin-bottom: 20px;
+}
+
+.post-detail__content {
+  color: var(--text-h);
+  white-space: pre-wrap; /* säilyttää käyttäjän rivinvaihdot */
+  overflow-wrap: anywhere;
+}
+
+.post-detail__message {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.post-detail__message--error {
+  border-color: #e5484d;
+  color: #e5484d;
+}
+
+.post-detail__message--error button {
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .post-detail {
+    padding: 20px;
+  }
+
+  .post-detail__title {
+    font-size: 30px;
+  }
+}
